@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lefse House Expenses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        input[type="number"] {
+            font-size: 24px;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .camera-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .camera-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .submit-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .receipt-preview {
+            margin-top: 10px;
+            max-width: 100%;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .receipt-preview.show {
+            display: block;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Quick Expense</h1>
+            <p>The Lefse House</p>
+        </div>
+        
+        <div class="card">
+            <div id="alert" class="alert" style="display: none;"></div>
+            
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="amount">💵 Amount</label>
+                    <input type="number" step="0.01" id="amount" name="amount" 
+                           placeholder="0.00" required autofocus>
+                </div>
+                
+                <div class="form-group">
+                    <label for="vendor">🏪 Vendor</label>
+                    <input type="text" id="vendor" name="vendor" 
+                           placeholder="Store name..." list="vendors">
+                    <datalist id="vendors">
+                        <option value="Costco">
+                        <option value="Safeway">
+                        <option value="FasGas">
+                        <option value="Giant Tiger">
+                        <option value="Canadian Tire">
+                        <option value="Staples">
+                    </datalist>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">📁 Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select category...</option>
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="To be paid back by Lefse House">To be paid back by Lefse House</option>
+                        <option value="To be paid back by Giant Tiger">To be paid back by Giant Tiger</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subcategory">📂 Subcategory (Optional)</label>
+                    <input type="text" id="subcategory" name="subcategory" 
+                           placeholder="Optional...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">📝 Notes</label>
+                    <textarea id="notes" name="notes" rows="2" 
+                              placeholder="Optional notes..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="receipt">📸 Receipt Photo</label>
+                    <input type="file" id="receipt" name="receipt" 
+                           accept="image/*" capture="environment">
+                    <button type="button" class="camera-btn" onclick="document.getElementById('receipt').click()">
+                        <span>📷</span>
+                        <span id="photoText">Take Photo</span>
+                    </button>
+                    <img id="preview" class="receipt-preview" alt="Receipt preview">
+                </div>
+                
+                <div class="loading" id="loading">
+                    <p>💾 Saving expense...</p>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    💾 Save Expense
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Your Google Sheet Web App URL - WE'LL ADD THIS NEXT
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzz_QnfpOi3BQCTGYCzXCG3VnBNY55ihteFQnklpIA6tGcElAMWOuR5BYgJc6KriGij/exec';
+        
+        let receiptFile = null;
+        
+        // Receipt preview
+        document.getElementById('receipt').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                receiptFile = file;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('preview');
+                    preview.src = e.target.result;
+                    preview.classList.add('show');
+                    document.getElementById('photoText').textContent = 'Photo Attached ✓';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Form submission
+        document.getElementById('expenseForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            const alert = document.getElementById('alert');
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            loading.classList.add('show');
+            alert.style.display = 'none';
+            
+            try {
+                const formData = new FormData();
+                formData.append('timestamp', new Date().toISOString());
+                formData.append('amount', document.getElementById('amount').value);
+                formData.append('vendor', document.getElementById('vendor').value);
+                formData.append('category', document.getElementById('category').value);
+                formData.append('subcategory', document.getElementById('subcategory').value);
+                formData.append('notes', document.getElementById('notes').value);
+                
+                if (receiptFile) {
+                    formData.append('receipt', receiptFile);
+                }
+                
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    // Success!
+                    alert.className = 'alert alert-success';
+                    alert.textContent = '✅ Expense saved!';
+                    alert.style.display = 'block';
+                    
+                    // Reset form
+                    document.getElementById('expenseForm').reset();
+                    document.getElementById('preview').classList.remove('show');
+                    document.getElementById('photoText').textContent = 'Take Photo';
+                    receiptFile = null;
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                } else {
+                    throw new Error('Failed to save');
+                }
+            } catch (error) {
+                alert.className = 'alert alert-error';
+                alert.textContent = '❌ Error saving expense. Please try again.';
+                alert.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                loading.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
